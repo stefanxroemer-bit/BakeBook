@@ -4,7 +4,7 @@
 
 Dein persönlicher Küchen-Assistent: 91 Rezepte in 15 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine einzige HTML-Datei, kein Server, kein Login.
 
-**Stand:** 23.11.2026 · Version 4.7 (steht klein auf der Startseite der App)
+**Stand:** 26.12.2026 · Version 5.0 (steht klein auf der Startseite der App)
 
 ## Funktionen
 
@@ -13,6 +13,7 @@ Dein persönlicher Küchen-Assistent: 91 Rezepte in 15 Kategorien, geführter Ko
 - Kochmodus: Schritt für Schritt, mehrere Timer parallel, Bildschirm bleibt an
 - „Was hab ich da?“: Rezepte aus dem Vorrat finden, inklusive Tauschvorschlägen
 - Einkaufsliste mit Abhaken und Kopieren
+- Im Familienorganizer (Bereich Kochen): Zutaten auswählen und auf die gemeinsame Familienliste setzen
 - Favoriten, Bewertungen, eigene Notizen je Rezept
 - Kochmodus zeigt je Schritt die benötigten Zutaten mit Mengen
 - Koch-Zähler und Durchschnittsbewertung je Rezept (Bewertung nach jedem Kochen)
