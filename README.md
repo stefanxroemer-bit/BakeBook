@@ -2,9 +2,9 @@
 
 **👉 App öffnen: https://stefanxroemer-bit.github.io/BakeBook/**
 
-Dein persönlicher Küchen-Assistent: 91 Rezepte in 15 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine einzige HTML-Datei, kein Server, kein Login.
+Dein persönlicher Küchen-Assistent: 94 Rezepte in 16 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine HTML-Datei plus Ordner `bilder`, kein Server, kein Login.
 
-**Stand:** 26.12.2026 · Version 5.0 (steht klein auf der Startseite der App)
+**Stand:** 27.12.2026 · Version 6.0 (steht im Menü „…“ auf der Startseite)
 
 ## Funktionen
 
@@ -18,13 +18,14 @@ Dein persönlicher Küchen-Assistent: 91 Rezepte in 15 Kategorien, geführter Ko
 - Kochmodus zeigt je Schritt die benötigten Zutaten mit Mengen
 - Koch-Zähler und Durchschnittsbewertung je Rezept (Bewertung nach jedem Kochen)
 - Druckansicht bzw. PDF je Rezept
-- Eigene Fotos je Rezept (Kamera oder Galerie, im Rezept auf „📷 Foto hinzufügen“)
+- Zu jedem Rezept eine Gouache-Zeichnung, meist mit Tipp zum Anrichten
+- Eigene Fotos je Rezept (im Rezept unter „…“)
 - Installierbar auf dem Handy, funktioniert offline
 
 ## Veröffentlichen mit GitHub Pages
 
 1. Auf github.com ein neues Repository anlegen, z. B. `roemers-kueche` (bei dir: `BakeBook`, öffentlich, sonst braucht Pages ein bezahltes Konto).
-2. **Add file › Upload files**: alle Dateien und den Ordner `icons` aus diesem Paket hineinziehen. Wichtig: auch `.nojekyll` (versteckte Datei, siehe unten).
+2. **Add file › Upload files**: alle Dateien und die Ordner `icons` und `bilder` aus diesem Paket hineinziehen. Wichtig: auch `.nojekyll` (versteckte Datei, siehe unten).
 3. **Commit changes** klicken.
 4. **Settings › Pages**: unter *Build and deployment* „Deploy from a branch“, Branch `main`, Ordner `/ (root)`, **Save**.
 5. Nach 1–2 Minuten ist die App erreichbar unter

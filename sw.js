@@ -1,6 +1,6 @@
 /* Römers Küche – Offline-Speicher
    Bei jeder neuen App-Version VERSION hochzählen, dann holen sich alle Geräte die neue Fassung. */
-const VERSION = "rk-2026-12-26a";
+const VERSION = "rk-2026-12-27a";
 const CORE = [
   "./",
   "./index.html",
@@ -13,6 +13,17 @@ const CORE = [
   "./icons/apple-touch-icon.png"
 ];
 
+/* Zeichnungen: eigener Speicher, damit sie nicht bei jeder Version neu laden.
+   Wird ein Bild ausgetauscht, hier die Zahl erhöhen. Neue Rezepte: id ergänzen. */
+const BILDER = "rk-bilder-1";
+const REZEPTE = ["aglio-e-olio", "amerikanische-pancakes", "apfelrotkohl", "arrabbiata", "balsamico-dressing", "baskischer-cheesecake-san-sebasti-n", "beef-rendang", "buldak-ramen", "bulgogi", "buta-no-shogayaki", "cacio-e-pepe", "caesar-dressing", "carbonara", "carnitas-pulled-pork", "chicken-teriyaki", "coq-au-vin", "crepes", "egg-drop-soup", "frische-eierpasta", "galbi-jjim", "gebratener-reis-mit-ei", "geschmorte-short-ribs-mit-kartoffelpueree", "gyoza", "gyudon", "honig-senf", "huenkar-begendi", "izgara-koefte", "japanisches-curry", "joghurt-kraeuter", "kaiserschmarrn", "kalte-fermentation", "karaage", "karniyarik", "kartoffelkloesse-halb-und-halb", "kasseler-braten-mit-sauerkraut", "kimchi-jjigae", "klassische-vinaigrette", "koenigsberger-klopse", "lahmacun", "linseneintopf-mit-mettwurst", "maistortillas", "menemen", "mercimek-corbasi", "miso-suppe", "mousse-au-chocolat", "new-york-cookies", "nikujaga", "okonomiyaki", "onigiri-fuellung-lachs-shiozake", "onigiri-fuellung-okaka", "onigiri-fuellung-shiitake-kombu", "onigiri-fuellung-teriyaki-haehnchen", "onigiri-fuellung-tuna-mayo", "onigiri-reis-grundrezept", "ossobuco-alla-milanese", "oyakodon", "pad-kra-pao", "pad-thai-mit-haehnchen", "parmigiana-di-melanzane", "pasta-gruenkohl-salsiccia-bohnen", "pfannkuchen-klassisch", "pizza-napoletana-langzeitfuehrung", "pizza-ny-style", "pizzasosse-marinara", "pizzasosse-napoletana", "pollo-wuerz-haehnchen", "poolish-vorteig", "puttanesca", "ragu-bolognese", "reibekuchen-rheinisch", "rheinischer-sauerbraten", "rindergulasch", "rinderrouladen", "rotes-thai-curry-mit-haehnchen", "saltimbocca-alla-romana", "schokomousse-obauer", "schweinebraten-mit-kruste", "short-rib-lasagne", "shrimp-gegrillte-garnelen", "steak-tartare", "sticky-toffee-pudding-mit-kaffee-toffee-sauce", "stretch-fold", "tacos-al-pastor", "tahini-dressing", "teigtemperatur-unter-24-c", "tiramisu", "tom-kha-gai", "tom-yum-goong", "tonkatsu", "veggie-avocado-und-bohnen", "weissbrot-focaccia", "weizentortillas", "wildschweinfilet-mit-pfeffersosse", "yakisoba"];
+async function bilderHolen(){
+  const c = await caches.open(BILDER);
+  for (const id of REZEPTE) for (const u of ["./bilder/klein/" + id + ".webp", "./bilder/" + id + ".webp"])
+    try { if (!await c.match(u)) await c.add(u); } catch (e) { return; } // offline: beim nächsten Start weiter
+}
+self.addEventListener("message", e => { if (e.data === "bilder") e.waitUntil(bilderHolen()); });
+
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(VERSION).then(c => c.addAll(CORE)).then(() => self.skipWaiting()));
 });
@@ -20,7 +31,7 @@ self.addEventListener("install", e => {
 self.addEventListener("activate", e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== "rk-fonts").map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k !== VERSION && k !== "rk-fonts" && k !== BILDER).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -43,6 +54,12 @@ self.addEventListener("fetch", e => {
       fetch(req.url, {cache: "no-store"}).then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put("./index.html", copy)); return res; })
         .catch(() => caches.match("./index.html"))
     );
+    return;
+  }
+
+  // Zeichnungen: einmal laden, dann aus dem Speicher
+  if (url.pathname.includes("/bilder/")) {
+    e.respondWith(caches.open(BILDER).then(c => c.match(req).then(hit => hit || fetch(req).then(res => { if (res.ok) c.put(req, res.clone()); return res; }))));
     return;
   }
 
