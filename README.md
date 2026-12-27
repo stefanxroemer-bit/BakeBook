@@ -4,7 +4,7 @@
 
 Dein persönlicher Küchen-Assistent: 94 Rezepte in 16 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine HTML-Datei plus Ordner `bilder`, kein Server, kein Login.
 
-**Stand:** 27.12.2026 · Version 6.0 (steht im Menü „…“ auf der Startseite)
+**Stand:** 27.12.2026 · Version 6.0.1 (steht im Menü „…“ auf der Startseite)
 
 ## Funktionen
 
@@ -17,7 +17,7 @@ Dein persönlicher Küchen-Assistent: 94 Rezepte in 16 Kategorien, geführter Ko
 - Favoriten, Bewertungen, eigene Notizen je Rezept
 - Kochmodus zeigt je Schritt die benötigten Zutaten mit Mengen
 - Koch-Zähler und Durchschnittsbewertung je Rezept (Bewertung nach jedem Kochen)
-- Druckansicht bzw. PDF je Rezept
+- PDF je Rezept mit Zeichnung, zum Teilen, Drucken oder Sichern
 - Zu jedem Rezept eine Gouache-Zeichnung, meist mit Tipp zum Anrichten
 - Eigene Fotos je Rezept (im Rezept unter „…“)
 - Installierbar auf dem Handy, funktioniert offline
