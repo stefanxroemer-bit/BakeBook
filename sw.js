@@ -1,6 +1,6 @@
 /* Römers Küche – Offline-Speicher
    Bei jeder neuen App-Version VERSION hochzählen, dann holen sich alle Geräte die neue Fassung. */
-const VERSION = "rk-2026-12-28c";
+const VERSION = "rk-2026-12-29a";
 const CORE = [
   "./",
   "./index.html",

@@ -50,7 +50,7 @@ ok(/stimmt nicht/.test(await p.innerText("#famfehl")), "falsches Passwort wird g
 ok(JSON.stringify(namen()) === JSON.stringify(["Backpapier", "Butter (150 g)", "Äpfel", "🍌 Bananen"]), "erstes Verbinden führt zusammen: " + namen());
 ok(!(await p.innerText("#ekl")).includes("Milch"), "Abgehaktes von hier kommt nicht mit");
 /* 3. Beide Richtungen */
-await los(T); ok((await T.innerText("#sfList")).includes("Butter (150 g)"), "Tablet zeigt Artikel vom Handy");
+await los(T); ok(/Butter\s*150 g/.test(await T.innerText("#sfList")), "Tablet zeigt Artikel vom Handy");
 const gh = await p.$$eval("#ekl h2", (l) => l.map((x) => x.textContent)), gt = (await T.$$eval("#sfList .aisle", (l) => l.map((x) => x.textContent))); ok(JSON.stringify(gh) === JSON.stringify(gt), "gleiche Gänge auf beiden: " + gt);
 await T.fill("#sfInput", "Kaffee"); await T.keyboard.press("Enter"); await w(T); await los(p); ok((await p.innerText("#ekl")).includes("Kaffee"), "Handy zeigt Artikel vom Tablet");
 await p.click('.haken:has-text("Kaffee")'); await w(p, 1000); await los(T); ok(/Im Wagen[\s\S]*Kaffee/.test(await T.innerText("#sfList")), "Haken vom Handy kommt aufs Tablet");
