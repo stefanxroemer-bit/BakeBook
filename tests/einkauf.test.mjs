@@ -53,7 +53,7 @@ ok(!(await p.innerText("#ekl")).includes("Milch"), "Abgehaktes von hier kommt ni
 await los(T); ok(/Butter\s*150 g/.test(await T.innerText("#sfList")), "Tablet zeigt Artikel vom Handy");
 const gh = await p.$$eval("#ekl h2", (l) => l.map((x) => x.textContent)), gt = (await T.$$eval("#sfList .aisle", (l) => l.map((x) => x.textContent))); ok(JSON.stringify(gh) === JSON.stringify(gt), "gleiche Gänge auf beiden: " + gt);
 await T.fill("#sfInput", "Kaffee"); await T.keyboard.press("Enter"); await w(T); await los(p); ok((await p.innerText("#ekl")).includes("Kaffee"), "Handy zeigt Artikel vom Tablet");
-await p.click('.haken:has-text("Kaffee")'); await w(p, 1000); await los(T); ok(/Im Wagen[\s\S]*Kaffee/.test(await T.innerText("#sfList")), "Haken vom Handy kommt aufs Tablet");
+await p.click('.haken:has-text("Kaffee")'); await w(p, 1000); await los(T); ok(await T.locator('#sfList .item[aria-pressed="true"]', { hasText: "Kaffee" }).count() === 1, "Haken vom Handy kommt aufs Tablet");
 /* 4. Rezept drauf, Rückgängig lässt Fremdes stehen */
 const vorher = namen().join("|"); await p.evaluate(() => { location.hash = "r-lasagne-klassisch"; }); await w(p, 400); await p.click("#aufliste"); await w(p, 900);
 const but = namen().find((x) => x.startsWith("Butter")); ok(but !== "Butter (150 g)" && namen().length > 10, "Rezept auf Familienliste, Butter addiert: " + but); ok(!namen().some((x) => /wasser/i.test(x)), "kein Wasser auf der Liste");
