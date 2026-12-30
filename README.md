@@ -4,7 +4,7 @@
 
 Dein persönlicher Küchen-Assistent: 101 Rezepte in 16 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine HTML-Datei plus Ordner `bilder`, kein Login nötig (nur für die gemeinsame Familienliste).
 
-**Stand:** 30.12.2026 · Version 6.6 (steht im Menü „…“ auf der Startseite)
+**Stand:** 30.12.2026 · Version 6.6.1 (steht im Menü „…“ auf der Startseite)
 
 ## Funktionen
 
