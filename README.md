@@ -2,9 +2,9 @@
 
 **👉 App öffnen: https://stefanxroemer-bit.github.io/BakeBook/**
 
-Dein persönlicher Küchen-Assistent: 109 Rezepte in 17 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine HTML-Datei plus Ordner `bilder`, kein Login nötig (nur für die gemeinsame Familienliste).
+Dein persönlicher Küchen-Assistent: 115 Rezepte in 18 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine HTML-Datei plus Ordner `bilder`, kein Login nötig (nur für die gemeinsame Familienliste).
 
-**Stand:** 01.01.2027 · Version 6.8 (steht im Menü „…“ auf der Startseite)
+**Stand:** 01.01.2027 · Version 6.10 (steht im Menü „…“ auf der Startseite)
 
 ## Funktionen
 
