@@ -4,13 +4,14 @@
 
 Dein persönlicher Küchen-Assistent: 109 Rezepte in 17 Kategorien, geführter Kochmodus mit Timern, Kühlschrank-Suche und Einkaufsliste. Eine HTML-Datei plus Ordner `bilder`, kein Login nötig (nur für die gemeinsame Familienliste).
 
-**Stand:** 31.12.2026 · Version 6.7.1 (steht im Menü „…“ auf der Startseite)
+**Stand:** 01.01.2027 · Version 6.8 (steht im Menü „…“ auf der Startseite)
 
 ## Funktionen
 
 - Kochbuch mit Suche (Rezept oder Zutat) und Kategorien
 - Portionen umrechnen, Zutaten in Gramm
 - Kochmodus: Schritt für Schritt, mehrere Timer parallel, Bildschirm bleibt an
+- Bis zu 4 Gerichte gleichzeitig: Reiter oben im Kochmodus, aus dem Gäste-Menü über „Alles kochen“ (Test: `node tests/kochen.test.mjs`)
 - „Was hab ich da?“: Rezepte aus dem Vorrat finden, inklusive Tauschvorschlägen
 - Einkaufsliste nach Supermarkt-Gängen, mit Abhaken und Kopieren
 - Auf Wunsch dieselbe Liste wie im Familienorganizer (Tablet und Handys), auch offline: Einkauf › „Mit der Familienliste verbinden“. Den Code gibt es im Familienorganizer unter Einstellungen
